@@ -67,5 +67,33 @@
     // resource:///modules/zen/ZenProfileMigrators.sys.mjs.
     "type": "local",
     "path": "firefox/arc_browser_migrator.patch"
+  },
+  {
+    "type": "local",
+    "path": "aosc/0001-Bug-2089890-loong64-Allocate-stack-slot-for-cycle-br.patch"
+  },
+  {
+    "type": "local",
+    "path": "aosc/0002-Gate-RVV-code-on-the-target-extension.patch"
+  },
+  {
+    "type": "local",
+    "path": "aosc/0003-wasm2c-fix-SIMD_FORCE_READ-for-RISC-V-and-PPC64LE.patch"
+  },
+  {
+    "type": "local",
+    "path": "aosc/0004-AOSCOS-Disable-LASX-by-default-for-libyuv.patch"
+  },
+  {
+    "type": "local",
+    "path": "aosc/0005-Enable-GLES-on-riscv64.patch"
+  },
+  {
+    "type": "local",
+    "path": "aosc/0006-AOSCOS-Fix-unistd.h-header-inclusion-in-libwebrtc.patch"
+  },
+  {
+    "type": "local",
+    "path": "aosc/0007-AOSCOS-Remove-bloated-optional-dependencies-from-mac.patch"
   }
 ]

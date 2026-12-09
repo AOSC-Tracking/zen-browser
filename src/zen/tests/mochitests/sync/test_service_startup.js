@@ -4,9 +4,6 @@
 const { AppConstants } = ChromeUtils.importESModule(
   "resource://gre/modules/AppConstants.sys.mjs"
 );
-const { WeaveService } = ChromeUtils.importESModule(
-  "moz-src:///services/sync/Weave.sys.mjs"
-);
 
 // Svc.PrefBranch.setStringPref("services.sync.log.appender.dump", "All");
 Svc.PrefBranch.setStringPref("registerEngines", "Tab,Bookmarks,Form,History");
@@ -39,26 +36,29 @@ add_task(async function run_test() {
   validate_all_future_pings();
   _("When imported, Service.onStartup is called");
 
-  Assert.ok(!WeaveService.enabled);
+  let xps = Cc["@mozilla.org/weave/service;1"].getService(
+    Ci.nsISupports
+  ).wrappedJSObject;
+  Assert.ok(!xps.enabled);
 
   // Test fixtures
   let { Service } = ChromeUtils.importESModule(
     "resource://services-sync/service.sys.mjs"
   );
   Services.prefs.setStringPref("services.sync.username", "johndoe");
-  Assert.ok(WeaveService.enabled);
+  Assert.ok(xps.enabled);
 
   _("Service is enabled.");
   Assert.equal(Service.enabled, true);
 
   _("Observers are notified of startup");
   Assert.ok(!Service.status.ready);
-  Assert.ok(!WeaveService.ready);
+  Assert.ok(!xps.ready);
 
   await promiseOneObserver("weave:service:ready");
 
   Assert.ok(Service.status.ready);
-  Assert.ok(WeaveService.ready);
+  Assert.ok(xps.ready);
 
   _("Engines are registered.");
   let engines = Service.engineManager.getAll();

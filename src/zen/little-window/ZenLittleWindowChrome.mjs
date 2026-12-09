@@ -238,10 +238,7 @@ class nsZenLittleWindow extends nsZenDOMOperatedFeature {
     const statusLabel = card.querySelector(
       ".zen-little-window-download-status"
     );
-    const hasFailed =
-      download.stopped &&
-      !download.succeeded &&
-      (!!download.error || download.canceled);
+    const hasFailed = download.stopped && !download.succeeded;
     card.toggleAttribute("failed", hasFailed);
     if (hasFailed) {
       statusLabel.value = this.#failureText(download);

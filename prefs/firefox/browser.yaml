@@ -82,7 +82,6 @@
 
 - name: browser.settings-redesign.enabled
   value: true
-  locked: true
 
 - name: browser.tabs.splitView.enabled
   value: false

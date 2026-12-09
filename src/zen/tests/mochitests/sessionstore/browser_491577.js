@@ -5,8 +5,8 @@
 add_task(async function test_deleteClosedWindow() {
   /** Test for Bug 491577 */
 
-  const REMEMBER = String(Date.now()),
-    FORGET = String(Math.random());
+  const REMEMBER = Date.now(),
+    FORGET = Math.random();
   let test_state = {
     windows: [
       {

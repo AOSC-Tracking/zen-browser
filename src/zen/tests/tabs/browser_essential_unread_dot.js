@@ -64,17 +64,11 @@ add_task(async function test_unread_dot_pref_disabled() {
       set: [["zen.theme.essentials-unread-dot", false]],
     });
     preferenceChanged = true;
-    await TestUtils.waitForCondition(
-      () => !hasUnreadDot(tab),
-      "The disabled preference hides the dot"
-    );
+    ok(!hasUnreadDot(tab), "The disabled preference hides the dot");
 
     await SpecialPowers.popPrefEnv();
     preferenceChanged = false;
-    await TestUtils.waitForCondition(
-      () => hasUnreadDot(tab),
-      "Re-enabling the preference restores the dot"
-    );
+    ok(hasUnreadDot(tab), "Re-enabling the preference restores the dot");
   } finally {
     if (preferenceChanged) {
       await SpecialPowers.popPrefEnv();

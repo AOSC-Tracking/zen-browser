@@ -75,5 +75,34 @@
       " toolbar-button-zoom-in-without-shortcut =\n   .label = Zoom in\n   .tooltiptext = Zoom in\n": " toolbar-button-paste =\n   .label = Paste\n   .tooltiptext = Paste ({ $shortcut })\n",
       "+#if defined(XP_MACOSX) || defined(XP_WIN)\n": "+#if defined(XP_MACOSX) || defined(XP_WIN) || defined(XP_UNIX)\n"
     }
+  },
+  {
+    "type": "local",
+    "path": "aosc/0001-Bug-2096557-Reserve-enough-stack-slots-for-loads-in-.patch"
+  },
+  {
+    "type": "local",
+    "path": "aosc/0002-Gate-RVV-code-on-the-target-extension.patch"
+  },
+  {
+    "type": "local",
+    "path": "aosc/0003-wasm2c-fix-SIMD_FORCE_READ-for-RISC-V-and-PPC64LE.patch"
+  },
+  {
+    "type": "local",
+    "path": "aosc/0004-AOSCOS-Disable-LASX-by-default-for-libyuv.patch"
+  },
+  {
+    "type": "local",
+    "path": "aosc/0005-Enable-GLES-on-riscv64.patch"
+  },
+  {
+    "type": "local",
+    "path": "aosc/0006-AOSCOS-Fix-unistd.h-header-inclusion-in-libwebrtc.patch"
+  },
+  {
+    "type": "local",
+    "path": "aosc/0007-AOSCOS-Remove-bloated-optional-dependencies-from-mac.patch"
   }
 ]
+
